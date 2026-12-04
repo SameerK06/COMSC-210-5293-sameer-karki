@@ -1,10 +1,12 @@
 #include <iostream>
 #include <string>
 #include <fstream>
+#include <map>
+#include <list>
 
 using namespace std;
 
-int sum_ascii(const string& str);
+int gen_hash_index(const string& str);
 
 int main() {
     // Started Prof provided code
@@ -28,18 +30,31 @@ int main() {
         cout << "Error: Could not open data file." << endl;
         return 1;
     }
+
+    map<int, list<string>> hash_table;
     string code;
     int total = 0;
     while (infile >> code) {
-        int result = sum_ascii(code);
-        cout << "Code: " << code << ", Sum of ASCII values: " << result << endl;
-        total += result;
+        int hash_index = gen_hash_index(code);
+        hash_table[hash_index].push_back(code);
     }
-    cout << "Total sum of ASCII values: " << total << endl;
-    return 0;
+    infile.close();
+
+    int count = 0;
+    for (const auto& entry : hash_table) {
+        if (count >= 100) {
+            break;
+        }
+        cout << "Hash Index: " << entry.first << ": ";
+        for (const string& code : entry.second) {
+            cout << code << " ";
+        }
+        cout << endl;
+        count++;
+    }
 }
 
-int sum_ascii(const string& str) {
+int gen_hash_index(const string& str) {
     int sum = 0;
     for (char c: str) {
         sum += (int) c;
