@@ -15,7 +15,7 @@ int main() {
     // cout << (char) b << endl;
 
     // Student test string
-    string test = "Hello";
+    string test = "ABC";
     int result = sum_ascii(test);
     cout << "String: " << test << endl;
     cout << "Sum of ASCII values: " << result << endl;
