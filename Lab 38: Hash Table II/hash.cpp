@@ -66,6 +66,14 @@ int main() {
     return 0;
 }
 
+int gen_hash_index(const string& str) {
+    int sum = 0;
+    for (char c: str) {
+        sum += (int) c;
+    }
+    return sum;
+}
+
 void print_first_100(const map<int, list<string>>& hash_table) {
     int count = 0;
     for (const auto& entry : hash_table) {
