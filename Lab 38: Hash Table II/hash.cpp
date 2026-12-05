@@ -87,6 +87,15 @@ int main() {
                 }
                 break;
             }
+            case 5: {
+                string old_code, new_code;
+                cout << "Enter code to modify: ";
+                cin >> old_code;
+                cout << "Enter new code: ";
+                cin >> new_code;
+                modify_code(hash_table, old_code, new_code);
+                break;
+            }
             case 6: {
                 cout << "Exiting program" << endl;
                 break;
