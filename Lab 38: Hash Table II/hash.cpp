@@ -11,6 +11,7 @@ int gen_hash_index(const string& str);
 void print_first_100(const map<int, list<string>>& hash_table);
 void search_code(const map<int, list<string>>& hash_table, const string& code);
 void add_code(map<int, list<string>>& hash_table, const string& code);
+void remove_code(map<int, list<string>>& hash_table, const string& code);
 
 int main() {
     // Started Prof provided code
