@@ -12,6 +12,7 @@ void print_first_100(const map<int, list<string>>& hash_table);
 void search_code(const map<int, list<string>>& hash_table, const string& code);
 void add_code(map<int, list<string>>& hash_table, const string& code);
 bool remove_code(map<int, list<string>>& hash_table, const string& code);
+void modify_code(map<int, list<string>>& hash_table, const string& old_code, const string& new_code);
 
 int main() {
     // Started Prof provided code
@@ -133,6 +134,8 @@ void search_code(const map<int, list<string>>& hash_table, const string& code) {
         } else {
             cout << "Code " << code << " not found at hash index " << index << endl;
         }
+    } else {
+        cout << "Code " << code << " not found in the hash table" << endl;
     }
 }
 
