@@ -11,7 +11,7 @@ int gen_hash_index(const string& str);
 void print_first_100(const map<int, list<string>>& hash_table);
 void search_code(const map<int, list<string>>& hash_table, const string& code);
 void add_code(map<int, list<string>>& hash_table, const string& code);
-void remove_code(map<int, list<string>>& hash_table, const string& code);
+bool remove_code(map<int, list<string>>& hash_table, const string& code);
 
 int main() {
     // Started Prof provided code
@@ -74,6 +74,16 @@ int main() {
                 add_code(hash_table, new_code);
                 break;
             }
+            case 4: {
+                string remove_target_code;
+                cout << "Enter code to remove: ";
+                cin >> remove_target_code;
+                if (remove_code(hash_table, remove_target_code)) {
+                    cout << "Code " << remove_target_code << " removed successfully." << endl;
+                } else {
+                    cout << "Code " << remove_target_code << " not found." << endl;
+                }
+            }
             case 6:
                 cout << "Exiting program" << endl;
                 break;
@@ -125,6 +135,23 @@ void add_code(map<int, list<string>>& hash_table, const string& code) {
     int index = gen_hash_index(code);
     hash_table[index].push_back(code);
     cout << "Code " << code << " added at hash index " << index << endl;
+}
+
+bool remove_code(map<int, list<string>>& hash_table, const string& code) {
+    int index = gen_hash_index(code);
+    auto it = hash_table.find(index);
+    if (it != hash_table.end()) {
+        list<string>& codes = it->second;
+        auto list_it = find(codes.begin(), codes.end(), code);
+        if (list_it != codes.end()) {
+            codes.erase(list_it);
+            if (codes.empty()) {
+                hash_table.erase(it);
+            }
+            return true;
+        }
+    }
+    return false;
 }
 
 /* 
