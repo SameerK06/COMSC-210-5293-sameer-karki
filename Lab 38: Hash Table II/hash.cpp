@@ -7,6 +7,7 @@
 using namespace std;
 
 int gen_hash_index(const string& str);
+void print_first_100(const map<int, list<string>>& hash_table);
 
 int main() {
     // Started Prof provided code
