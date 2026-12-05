@@ -47,7 +47,7 @@ int main() {
 
     int choice = 0;
     while (choice != 6) {
-        cout << "Menu" << endl;
+        cout << "\nMenu" << endl;
         cout << "1. Print first 100 entries" << endl;
         cout << "2. Search for a code" << endl;
         cout << "3. Add a code" << endl;
@@ -57,9 +57,10 @@ int main() {
         cout << "Enter your choice: ";
         cin >> choice;
         switch (choice) {
-            case 1:
+            case 1: {
                 print_first_100(hash_table);
                 break;
+            }
             case 2: {
                 string target;
                 cout << "Enter code to search: ";
@@ -83,12 +84,16 @@ int main() {
                 } else {
                     cout << "Code " << remove_target_code << " not found." << endl;
                 }
+                break;
             }
-            case 6:
+            case 6: {
                 cout << "Exiting program" << endl;
                 break;
-            default:
+            }
+            default: {
                 cout << "Invalid choice. Please try again." << endl;
+                break;
+            } 
         }
     }
     return 0;
