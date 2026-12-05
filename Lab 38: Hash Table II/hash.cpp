@@ -3,11 +3,13 @@
 #include <fstream>
 #include <map>
 #include <list>
+#include <algorithm>
 
 using namespace std;
 
 int gen_hash_index(const string& str);
 void print_first_100(const map<int, list<string>>& hash_table);
+void search_code(const map<int, list<string>>& hash_table, const string& code);
 
 int main() {
     // Started Prof provided code
@@ -56,6 +58,13 @@ int main() {
             case 1:
                 print_first_100(hash_table);
                 break;
+            case 2: {
+                string target;
+                cout << "Enter code to search: ";
+                cin >> target;
+                search_code(hash_table, target);
+                break;
+            }
             case 6:
                 cout << "Exiting program" << endl;
                 break;
@@ -86,6 +95,20 @@ void print_first_100(const map<int, list<string>>& hash_table) {
         }
         cout << endl;
         count++;
+    }
+}
+
+void search_code(const map<int, list<string>>& hash_table, const string& code) {
+    int index = gen_hash_index(code);
+    auto it = hash_table.find(index);
+    if (it != hash_table.end()) {
+        const list<string>& codes = it->second;
+        auto list_it = find(codes.begin(), codes.end(), code);
+        if (list_it != codes.end()) {
+            cout << "Code " << code << " found at hash index " << index << endl;
+        } else {
+            cout << "Code " << code << " not found at hash index " << index << endl;
+        }
     }
 }
 
