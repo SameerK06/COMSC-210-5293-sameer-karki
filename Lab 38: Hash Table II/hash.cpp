@@ -162,6 +162,15 @@ bool remove_code(map<int, list<string>>& hash_table, const string& code) {
     return false;
 }
 
+void modify_code(map<int, list<string>>& hash_table, const string& old_code, const string& new_code) {
+    if (remove_code(hash_table, old_code)) {
+        add_code(hash_table, new_code);
+        cout << "Code " << old_code << " modified to " << new_code << endl;
+    } else {
+        cout << "Code " << old_code << " not found. Modification failed" << endl;
+    }
+}
+
 /* 
 These targets are present in the dataset and can be used for testing:
 536B9DFC93AF
