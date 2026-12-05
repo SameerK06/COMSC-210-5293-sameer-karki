@@ -66,6 +66,9 @@ int main() {
                 search_code(hash_table, target);
                 break;
             }
+            case 3: {
+                s
+            }
             case 6:
                 cout << "Exiting program" << endl;
                 break;
@@ -111,6 +114,12 @@ void search_code(const map<int, list<string>>& hash_table, const string& code) {
             cout << "Code " << code << " not found at hash index " << index << endl;
         }
     }
+}
+
+void add_code(map<int, list<string>>& hash_table, const string& code) {
+    int index = gen_hash_index(code);
+    hash_table[index].push_back(code);
+    cout << "Code " << code << " added at hash index " << index << endl;
 }
 
 /* 
