@@ -67,7 +67,11 @@ int main() {
                 break;
             }
             case 3: {
-                s
+                string new_code;
+                cout << "Enter code to add: ";
+                cin >> new_code;
+                add_code(hash_table, new_code);
+                break;
             }
             case 6:
                 cout << "Exiting program" << endl;
