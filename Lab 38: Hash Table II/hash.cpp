@@ -44,30 +44,26 @@ int main() {
     int choice = 0;
     while (choice != 6) {
         cout << "Menu" << endl;
-        cout << "1. Print first 100 hash table entries" << endl;
-        cout << 
+        cout << "1. Print first 100 entries" << endl;
+        cout << "2. Search for a code" << endl;
+        cout << "3. Add a code" << endl;
+        cout << "4. Remove a code" << endl;
+        cout << "5. Modify a code" << endl;
+        cout << "6. Exit" << endl;
+        cout << "Enter your choice: ";
+        cin >> choice;
+        switch (choice) {
+            case 1:
+                print_first_100(hash_table);
+                break;
+            case 6:
+                cout << "Exiting program" << endl;
+                break;
+            default:
+                cout << "Invalid choice. Please try again." << endl;
+        }
     }
-
-//     int count = 0;
-//     for (const auto& entry : hash_table) {
-//         if (count >= 100) {
-//             break;
-//         }
-//         cout << "Hash Index: " << entry.first << ": ";
-//         for (const string& code : entry.second) {
-//             cout << code << " ";
-//         }
-//         cout << endl;
-//         count++;
-//     }
-// }
-
-// int gen_hash_index(const string& str) {
-//     int sum = 0;
-//     for (char c: str) {
-//         sum += (int) c;
-//     }
-//     return sum;
+    return 0;
 }
 
 void print_first_100(const map<int, list<string>>& hash_table) {
