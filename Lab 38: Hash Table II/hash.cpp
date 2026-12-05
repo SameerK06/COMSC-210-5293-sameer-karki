@@ -41,6 +41,36 @@ int main() {
     }
     infile.close();
 
+    int choice = 0;
+    while (choice != 6) {
+        cout << "Menu" << endl;
+        cout << "1. Print first 100 hash table entries" << endl;
+        cout << 
+    }
+
+//     int count = 0;
+//     for (const auto& entry : hash_table) {
+//         if (count >= 100) {
+//             break;
+//         }
+//         cout << "Hash Index: " << entry.first << ": ";
+//         for (const string& code : entry.second) {
+//             cout << code << " ";
+//         }
+//         cout << endl;
+//         count++;
+//     }
+// }
+
+// int gen_hash_index(const string& str) {
+//     int sum = 0;
+//     for (char c: str) {
+//         sum += (int) c;
+//     }
+//     return sum;
+}
+
+void print_first_100(const map<int, list<string>>& hash_table) {
     int count = 0;
     for (const auto& entry : hash_table) {
         if (count >= 100) {
@@ -53,14 +83,6 @@ int main() {
         cout << endl;
         count++;
     }
-}
-
-int gen_hash_index(const string& str) {
-    int sum = 0;
-    for (char c: str) {
-        sum += (int) c;
-    }
-    return sum;
 }
 
 /* 
