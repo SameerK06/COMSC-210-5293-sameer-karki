@@ -94,3 +94,13 @@ string toUpperRNA(const string& input) {
     }
     return cleaned;
 }
+
+int loadCodonDatabase(const string& filesname, unordered_map<string, CodonRecord>& codonTable,
+                      unordered_map<char, vector<string>>& reverseTable) {
+    ifstream inFile(filesname.c_str());
+    if (!inFile) {
+        cout << "   [ERROR] Unable to open file: " << filesname << "\n";
+        return -1;
+    }
+    
+}
