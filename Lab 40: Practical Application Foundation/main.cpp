@@ -50,9 +50,20 @@ public:
     void setPathogenicityWeight(int weight) {
         this->pathogenicityWeight = weight;
     }
-    void printSummary();
-
+    void printSummary() const {
+        cout << " Codon Triplet             : " << this->codon << "\n"
+             << " Standard Nuclear AA       : " << this->standardAminoAcid << " (" << this->oneLetterCode << ")\n"
+             << " Mitochondrial Amino Acid  : " << this->mitochondrialAminoAcid << "\n"
+             << " Side Chain Class          : " << this->sideChainClass << "\n"
+             << " Hydropathy Index          : " << this->hydropathyIndex << "\n"
+             << " Codon Usage Freq          : " << this->codonUsageFreq << "\n"
+             << " Pathogenicity Weight      : " << this->pathogenicityWeight << "\n";
+        if (this->standardAminoAcid != this->mitochondrialAminoAcid) {
+            cout << "   [ALERT] Organism Divergence Detected (Nuclear vs. Mitochondrial)\n";
+        }
+    }
 };
+
 string toUpperRNA(const string& input);
 int loadCodonDatabase(const string& filesname, unordered_map<string, CodonRecord>& codonTable,
                       unordered_map<char, vector<string>>& reverseTable);
