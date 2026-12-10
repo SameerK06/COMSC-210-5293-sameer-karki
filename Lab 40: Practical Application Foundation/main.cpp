@@ -69,19 +69,16 @@ int loadCodonDatabase(const string& filesname, unordered_map<string, CodonRecord
                       unordered_map<char, vector<string>>& reverseTable);
 void lookupCodon(const unordered_map<string, CodonRecord>& codonTable);
 void lookupSynonymousCodons(unordered_map<char, vector<string>>& reverseTable, unordered_map<string, CodonRecord>& codonTable);
-void translateOpenReadingFrame(const std::unordered_map<std::string, CodonRecord>& codonTable);
+void translateOpenReadingFrame(const unordered_map<string, CodonRecord>& codonTable);
 void printMenu();
 
 int main() {
-    // Testing toUpperRNA
-    cout << "Testing toUpperRNA function: " << toUpperRNA("acgT") << "\n";
-    cout << "Testing toUpperRNA function: " << toUpperRNA("12gT") << "\n";
-    cout << "Testing toUpperRNA function: " << toUpperRNA("Ffc!gT") << "\n";
-    // Testing loadCodonDatabase
     unordered_map<string, CodonRecord> codonTable;
     unordered_map<char, vector<string>> reverseTable;
     int loaded = loadCodonDatabase("genetic_code.txt", codonTable, reverseTable);
-    cout << "Loaded " << loaded << " codon records.\n";
+    if (loaded == 0) {
+
+    }
     return 0;
 }
 
@@ -212,5 +209,18 @@ void translateOpenReadingFrame(const unordered_map<string, CodonRecord>& codonTa
 }
 
 void printMenu() {
-    
+    cout << "\n==============================================================\n";
+    cout << "  MULTI-ORGANISM GENETIC CODE & MUTATION NETWORK ANALYZER\n";
+    cout << "==============================================================\n";
+    cout << "  [Hash Table Engine - Active]\n";
+    cout << "  1. Lookup Codon Record (O(1) Forward Hash Table)\n";
+    cout << "  2. Reverse-Translate Amino Acid (Synonymous Codon Hash Table)\n";
+    cout << "  3. Translate mRNA Strand (Standard vs. Mitochondrial Mode)\n";
+    cout << "  [Graph, Heap, BST & Stack Modules - Planned]\n";
+    cout << "  4. Shortest Evolutionary Mutation Path (Weighted Graph - coming soon)\n";
+    cout << "  5. Rank Patient Transcript Variants by Risk (Max-Heap - coming soon)\n";
+    cout << "  6. Hydropathy & Stability Range Query (BST Index - coming soon)\n";
+    cout << "  7. Simulate Point Mutation & Rollback Edit (Undo Stack - coming soon)\n";
+    cout << "  8. Exit Program\n";
+    cout << "Select an option (1-8): ";
 }
