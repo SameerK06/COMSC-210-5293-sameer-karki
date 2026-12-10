@@ -165,3 +165,48 @@ void lookupSynonymousCodons(unordered_map<char, vector<string>>& reverseTable, u
         }
     }
 }
+
+void translateOpenReadingFrame(const unordered_map<string, CodonRecord>& codonTable) {
+    string strand;
+    int mode = 1;
+    cout << "\nEnter mRNA/cDNA sequence: ";
+    cin >> strand;
+    cout << "Select translation table (1 = Standard Nuclear, 2 = Vertebrate Mitochondrial): ";
+    cin >> mode;
+    strand = toUpperRNA(strand);
+    int len = static_cast<int>(strand.length());
+    if (len < 3) {
+        cout << "   [ERROR] Sequence too short to translate. Must be at least 3 nucleotides long.\n";
+        return;
+    }
+    cout << "\n--- Frame +1 Hash-Table Translation --\n";
+    cout << "Polypeptide (1-letter): ";
+    string peptide;
+    int codonCount = 0;
+    double netHydropathy = 0.0;
+    for (int i = 0; i <= len - 3; i += 3) {
+        string triplet = strand.substr(i, 3);
+        unordered_map<string, CodonRecord>::const_iterator recIt = codonTable.find(triplet);
+        if (recIt == codonTable.end()) {
+            peptide += "?";
+        } else {
+            const CodonRecord& rec = recIt->second;
+            codonCount++;
+            netHydropathy += rec.getHydropathyIndex();
+            if (mode == 2 && rec.getMitochondrialAminoAcid() == "Tryptophan") {
+                peptide += "W";
+            } else if (mode == 2 && rec.getMitochondrialAminoAcid() == "Stop_Mito") {
+                peptide += '*';
+            } else if (mode == 2 && rec.getMitochondrialAminoAcid() == "Methionine") {
+                peptide += 'M';
+            } else {
+                peptide += rec.getOneLetterCode();
+            }
+        }
+    }
+    cout << peptide << "\n";
+    cout << "Codons Translated      : " << codonCount << "\n";
+    if (codonCount > 0) {
+            cout << "Mean Hydropathy Index   : " << (netHydropathy / codonCount) << "\n";
+    }
+}
