@@ -126,3 +126,17 @@ int loadCodonDatabase(const string& filesname, unordered_map<string, CodonRecord
     inFile.close();
     return count;
 }
+
+void lookupCodon(const unordered_map<string, CodonRecord>& codonTable) {
+    string query;
+    cout << "\nEnter 3-nucleotide codon: ";
+    cin >> query;
+    query = toUpperRNA(query);
+    unordered_map<string, CodonRecord>::const_iterator it = codonTable.find(query);
+    if (it == codonTable.end()) {
+        cout << "   [ERROR] Codon not found: " << query << "\n";
+        return;
+    }
+    cout << "\n--- Codon Hash Table Record ---\n";
+    it->second.printSummary();
+}
