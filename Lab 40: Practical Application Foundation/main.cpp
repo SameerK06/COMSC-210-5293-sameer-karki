@@ -76,8 +76,9 @@ int main() {
     unordered_map<string, CodonRecord> codonTable;
     unordered_map<char, vector<string>> reverseTable;
     int loaded = loadCodonDatabase("genetic_code.txt", codonTable, reverseTable);
-    if (loaded == 0) {
+    if (loaded <= 0) {
 
+        
     }
     return 0;
 }
