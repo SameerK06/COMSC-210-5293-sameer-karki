@@ -77,8 +77,32 @@ int main() {
     unordered_map<char, vector<string>> reverseTable;
     int loaded = loadCodonDatabase("genetic_code.txt", codonTable, reverseTable);
     if (loaded <= 0) {
-
-        
+        cout << "   [ERROR] Failed to load codon database.\n";
+        return 1;
+    }
+    cout << "   [INFO] Loaded " << loaded << " codon records.\n";
+    int choice = 0;
+    while (choice != 8) {
+        printMenu();
+        if (!(cin >> choice)) {
+            cin.clear();
+            cin.ignore(10000, '\n');
+            cout << "   [ERROR] Invalid input. Please enter a number from 1 to 8.\n";
+            continue;
+        }
+        if (choice == 1) {
+            lookupCodon(codonTable);
+        } else if (choice == 2) {
+            lookupSynonymousCodons(reverseTable, codonTable);
+        } else if (choice == 3) {
+            translateOpenReadingFrame(codonTable);
+        } else if (choice >= 4 && choice <= 7) {
+            cout << "\n   [NOTICE] This module is coming soon (scheduled for Labs 41 and 42).\n";
+        } else if (choice == 8) {
+            cout << "\n   [INFO] Exiting Genetic Code Analyzer. Session complete.\n";
+        } else {
+            cout << "\n   [ERROR] Invalid option. Please select 1-8.\n";
+        }
     }
     return 0;
 }
@@ -214,9 +238,9 @@ void printMenu() {
     cout << "  MULTI-ORGANISM GENETIC CODE & MUTATION NETWORK ANALYZER\n";
     cout << "==============================================================\n";
     cout << "  [Hash Table Engine - Active]\n";
-    cout << "  1. Lookup Codon Record (O(1) Forward Hash Table)\n";
-    cout << "  2. Reverse-Translate Amino Acid (Synonymous Codon Hash Table)\n";
-    cout << "  3. Translate mRNA Strand (Standard vs. Mitochondrial Mode)\n";
+    cout << "  1. Lookup Codon Record\n";
+    cout << "  2. Reverse-Translate Amino Acid\n";
+    cout << "  3. Translate mRNA Strand\n";
     cout << "  [Graph, Heap, BST & Stack Modules - Planned]\n";
     cout << "  4. Shortest Evolutionary Mutation Path (Weighted Graph - coming soon)\n";
     cout << "  5. Rank Patient Transcript Variants by Risk (Max-Heap - coming soon)\n";
