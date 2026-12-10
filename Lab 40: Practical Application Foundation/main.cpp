@@ -40,7 +40,7 @@ public:
         this->pathogenicityWeight = pathogenicityWeight;
     }
     string getCodon() const { return this->codon; }
-    string getAminoAcid() const { return this->standardAminoAcid; }
+    string getStandardAminoAcid() const { return this->standardAminoAcid; }
     string getMitochondrialAminoAcid() const { return this->mitochondrialAminoAcid; }
     char getOneLetterCode() const { return this->oneLetterCode; }
     string getSideChainClass() const { return this->sideChainClass; }
@@ -139,4 +139,29 @@ void lookupCodon(const unordered_map<string, CodonRecord>& codonTable) {
     }
     cout << "\n--- Codon Hash Table Record ---\n";
     it->second.printSummary();
+}
+
+void lookupSynonymousCodons(unordered_map<char, vector<string>>& reverseTable, unordered_map<string, CodonRecord>& codonTable) {
+    char code;
+    cout << "\nEnter 1-letter IUPAC amino acid code: ";
+    cin >> code;
+    if (code >= 'a' && code <= 'z') {
+        code = static_cast<char>(code - ('a' - 'A'));
+    }
+    unordered_map<char, vector<string>>::const_iterator it = reverseTable.find(code);
+    if (it == reverseTable.end()) {
+        cout << "   [ERROR] No codons found for amino acid: " << code << "\n";
+        return;
+    }
+    const vector<string>& synonyms = it->second;
+    int total = static_cast<int>(synonyms.size());
+    cout << "\n--- Synonymous Codons for " << code << " (" << total << " found) ---\n";
+    for (int i  = 0; i < total; i++) {
+        unordered_map<string, CodonRecord>::const_iterator recIt = codonTable.find(synonyms[i]);
+        if (recIt != codonTable.end()) {
+            cout << " " << (i+1) << ". " << recIt->second.getCodon()
+                 << " | Standard: " << recIt->second.getStandardAminoAcid()
+                 << " | Usage: " << recIt->second.getCodonUsageFreq() << "/1000\n";
+        }
+    }
 }
