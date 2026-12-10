@@ -73,9 +73,15 @@ void translateOpenReadingFrame(const std::unordered_map<std::string, CodonRecord
 void printMenu();
 
 int main() {
+    // Testing toUpperRNA
     cout << "Testing toUpperRNA function: " << toUpperRNA("acgT") << "\n";
     cout << "Testing toUpperRNA function: " << toUpperRNA("12gT") << "\n";
     cout << "Testing toUpperRNA function: " << toUpperRNA("Ffc!gT") << "\n";
+    // Testing loadCodonDatabase
+    unordered_map<string, CodonRecord> codonTable;
+    unordered_map<char, vector<string>> reverseTable;
+    int loaded = loadCodonDatabase("genetic_code.txt", codonTable, reverseTable);
+    cout << "Loaded " << loaded << " codon records.\n";
     return 0;
 }
 
@@ -111,11 +117,12 @@ int loadCodonDatabase(const string& filesname, unordered_map<string, CodonRecord
     double usage;
     int weight;
     int count = 0;
-    while (inFile >> codon >> stdAA >> mitoAA >> sideChain >> code >> hydro >> usage >> weight) {
-        CodonRecord record(codon, stdAA, mitoAA, sideChain, code, hydro, usage, weight);
+    while (inFile >> codon >> stdAA >> mitoAA >> code >> sideChain >> hydro >> usage >> weight) {
+        CodonRecord record(codon, stdAA, mitoAA, code, sideChain, hydro, usage, weight);
         codonTable[codon] = record;
         reverseTable[code].push_back(codon);
         count++;
     }
-    
+    inFile.close();
+    return count;
 }
