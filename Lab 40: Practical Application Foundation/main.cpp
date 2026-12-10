@@ -73,5 +73,24 @@ void translateOpenReadingFrame(const std::unordered_map<std::string, CodonRecord
 void printMenu();
 
 int main() {
+    cout << "Testing toUpperRNA function: " << toUpperRNA("acgT") << "\n";
+    cout << "Testing toUpperRNA function: " << toUpperRNA("12gT") << "\n";
+    cout << "Testing toUpperRNA function: " << toUpperRNA("Ffc!gT") << "\n";
     return 0;
+}
+
+string toUpperRNA(const string& input) {
+    string cleaned = "";
+    int len = static_cast<int>(input.length());
+    for (int i = 0; i < len; i++) {
+        char ch = input[i];
+        if (ch >= 'a' && ch <= 'z') {
+            ch = static_cast<char>(ch - ('a' - 'A'));
+        }
+        if (ch == 'T') {
+            ch = 'U';
+        }
+        cleaned += ch;
+    }
+    return cleaned;
 }
