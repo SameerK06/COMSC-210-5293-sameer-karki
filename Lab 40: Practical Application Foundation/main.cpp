@@ -102,5 +102,20 @@ int loadCodonDatabase(const string& filesname, unordered_map<string, CodonRecord
         cout << "   [ERROR] Unable to open file: " << filesname << "\n";
         return -1;
     }
+    string codon;
+    string stdAA;
+    string mitoAA;
+    string sideChain;
+    char code;
+    double hydro;
+    double usage;
+    int weight;
+    int count = 0;
+    while (inFile >> codon >> stdAA >> mitoAA >> sideChain >> code >> hydro >> usage >> weight) {
+        CodonRecord record(codon, stdAA, mitoAA, sideChain, code, hydro, usage, weight);
+        codonTable[codon] = record;
+        reverseTable[code].push_back(codon);
+        count++;
+    }
     
 }
