@@ -210,3 +210,7 @@ void translateOpenReadingFrame(const unordered_map<string, CodonRecord>& codonTa
             cout << "Mean Hydropathy Index   : " << (netHydropathy / codonCount) << "\n";
     }
 }
+
+void printMenu() {
+    
+}
