@@ -7,19 +7,52 @@
 using namespace std;
 
 class CodonRecord {
-    // Stuff
-};
+private:
+    string codon;
+    string standardAminoAcid;
+    string mitochondrialAminoAcid;
+    char oneLetterCode;
+    string sideChainClass;
+    double hydropathyIndex;
+    double codonUsageFreq;
+    int pathogenicityWeight;
+public:
+    CodonRecord() {
+        codon = "";
+        standardAminoAcid = "";
+        mitochondrialAminoAcid = "";
+        oneLetterCode = '?';
+        sideChainClass = "";
+        hydropathyIndex = 0.0;
+        codonUsageFreq = 0.0;
+        pathogenicityWeight = 1;
+    }
+    CodonRecord(const string& codon, const string& standardAminoAcid, const string& mitochondrialAminoAcid,
+                char oneLetterCode, const string& sideChainClass, double hydropathyIndex,
+                double codonUsageFreq, int pathogenicityWeight) {
+        this->codon = codon;
+        this->standardAminoAcid = standardAminoAcid;
+        this->mitochondrialAminoAcid = mitochondrialAminoAcid;
+        this->oneLetterCode = oneLetterCode;
+        this->sideChainClass = sideChainClass;
+        this->hydropathyIndex = hydropathyIndex;
+        this->codonUsageFreq = codonUsageFreq;
+        this->pathogenicityWeight = pathogenicityWeight;
+    }
+    string getCodon() const { return this->codon; }
+    string getAminoAcid() const { return this->standardAminoAcid; }
+    string getMitochondrialAminoAcid() const { return this->mitochondrialAminoAcid; }
+    char getOneLetterCode() const { return this->oneLetterCode; }
+    string getSideChainClass() const { return this->sideChainClass; }
+    double getHydropathyIndex() const { return this->hydropathyIndex; }
+    double getCodonUsageFreq() const { return this->codonUsageFreq; }
+    int getPathogenicityWeight() const { return this->pathogenicityWeight; }
+    void setPathogenicityWeight(int weight) {
+        this->pathogenicityWeight = weight;
+    }
+    void printSummary();
 
-string getCodon();
-string getAminoAcid();
-string getMitochondrialAminoAcid();
-char getOneLetterCode();
-string getSideChainClass();
-double getHydropathyIndex();
-double getCodonUsageFreq();
-int getPathogenicityWeight();
-void setPathogenicityWeight(int weight);
-void printSummary();
+};
 string toUpperRNA(const string& input);
 int loadCodonDatabase(const string& filesname, unordered_map<string, CodonRecord>& codonTable,
                       unordered_map<char, vector<string>>& reverseTable);
