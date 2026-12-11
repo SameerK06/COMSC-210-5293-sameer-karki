@@ -655,8 +655,11 @@ void queryHydropathyRange(const unordered_map<string, CodonRecord>& codonTable,
         for (int i = 0; i < total; i++) {
             unordered_map<string, CodonRecord>::const_iterator recIt = codonTable.find(codons[i]);
             if (recIt != codonTable.end()) {
-                const CodonRecord& record = recIt->second;
-                
+                const CodonRecord& rec = recIt->second;
+                matchCount++;
+                cout << "  " << matchCount << ". [Hydro: " << it->first << "] " << rec.getCodon() << " -> "
+                     << rec.getStandardAminoAcid() << " (" << rec.getOneLetterCode() << ") | Class: "
+                     << rec.getSideChainClass() << " | RiskWt: " << rec.getPathogenicityWeight() << "/10\n";
             }
         }
     }
