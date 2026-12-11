@@ -174,7 +174,9 @@ int main() {
             findShortestMutationPath(codonTable, mutationGraph);
         } else if (choice == 5) {
             rankTranscriptVariants(codonTable, transcripts);
-        } else if (choice >= 6 && choice <= 7) {
+        } else if (choice == 6) {
+            queryHydropathyRange(codonTable, hydropathyBST);
+        } else if ( choice == 7) {
             cout << "\n   [NOTICE] This module is coming soon (scheduled for Lab 42).\n";
         } else if (choice == 8) {
             cout << "\n   [INFO] Exiting Genetic Code Analyzer. Session complete.\n";
