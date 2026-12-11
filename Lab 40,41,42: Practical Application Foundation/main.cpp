@@ -457,3 +457,20 @@ void findShortestMutationPath(const unordered_map<string, CodonRecord>& codonTab
              << step.mutationType << " | Step Cost: " << step.cost << "\n";
     }
 }
+
+int loadTranscriptDatabase(const string& filename, vector<TranscriptRecord>& transcripts) {
+    ifstream inFile(filename.c_str());
+    if (!inFile) {
+        return 0;
+    }
+    TranscriptRecord rec;
+    int count = 0;
+    while (inFile >> rec.variantID >> rec.geneSymbol >> rec.wildTypeMRNA >> rec.mutantMRNA) {
+        rec.wildTypeMRNA = toUpperRNA(rec.wildTypeMRNA);
+        rec.mutantMRNA = toUpperRNA(rec.mutantMRNA);
+        transcripts.push_back(rec);
+        count++;
+    }
+    inFile.close();
+    return count;
+}
