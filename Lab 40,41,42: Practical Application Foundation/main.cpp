@@ -97,6 +97,13 @@ struct VariantImpact {
     }
 };
 
+struct TranscriptRecord {
+    string variantID;
+    string geneSymbol;
+    string wildTypeMRNA;
+    string mutantMRNA;
+};
+
 // Structure 2
 bool isTransition(char b1, char b2);
 int buildMutationGraph(const unordered_map<string, CodonRecord>& codonTable,
