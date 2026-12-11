@@ -621,4 +621,19 @@ void buildHydropathyBST(const unordered_map<string, CodonRecord>& codonTable,
     }
 }
 
+void queryHydropathyRange(const unordered_map<string, CodonRecord>& codonTable,
+                          const map<double, vector<string>>& hydropathyBST) {
+    double minHydro = -4.5;
+    double maxHydro = 4.5;
+    cout << "\n--- Binary Search Tree (std::map) Hydropathy Range Query ---\n";
+    cout << "Scale reference: -4.5 (Most Hydrophilic/Basic) to +4.5 (Most Hydrophobic)\n";
+    cout << "Enter minimum hydropathy: ";
+    if (!(cin >> minHydro)) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "   [ERROR] Invalid numeric value for minimum hydropathy.\n";
+        return;
+    }
+}
+
 
