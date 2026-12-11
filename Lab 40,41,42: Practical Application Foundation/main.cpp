@@ -5,6 +5,7 @@
 #include <unordered_map>
 #include <queue>
 #include <cmath>
+#include <map>
 
 using namespace std;
 
@@ -102,6 +103,8 @@ struct TranscriptRecord {
     string wildTypeMRNA;
     string mutantMRNA;
 };
+
+// Structure 4
 
 // Structure 2
 bool isTransition(char b1, char b2);
