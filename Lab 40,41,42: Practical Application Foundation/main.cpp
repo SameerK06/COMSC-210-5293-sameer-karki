@@ -107,7 +107,7 @@ struct TranscriptRecord {
 bool isTransition(char b1, char b2);
 int buildMutationGraph(const unordered_map<string, CodonRecord>& codonTable,
                        unordered_map<string, vector<MutationEdge>>& mutationGraph);
-void findShortestPath(const unordered_map<string, CodonRecord>& codonTable,
+void findShortestMutationPath(const unordered_map<string, CodonRecord>& codonTable,
                       const unordered_map<string, vector<MutationEdge>>& mutationGraph);
 // Structure 3
 int loadTranscriptDatabase(const string& filename, vector<TranscriptRecord>& transcripts);
