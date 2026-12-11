@@ -68,7 +68,8 @@ string toUpperRNA(const string& input);
 int loadCodonDatabase(const string& filesname, unordered_map<string, CodonRecord>& codonTable,
                       unordered_map<char, vector<string>>& reverseTable);
 void lookupCodon(const unordered_map<string, CodonRecord>& codonTable);
-void lookupSynonymousCodons(unordered_map<char, vector<string>>& reverseTable, unordered_map<string, CodonRecord>& codonTable);
+void lookupSynonymousCodons(unordered_map<char, vector<string>>& reverseTable, unordered_map<string, 
+                            CodonRecord>& codonTable);
 void translateOpenReadingFrame(const unordered_map<string, CodonRecord>& codonTable);
 void printMenu();
 
@@ -163,7 +164,8 @@ void lookupCodon(const unordered_map<string, CodonRecord>& codonTable) {
     it->second.printSummary();
 }
 
-void lookupSynonymousCodons(unordered_map<char, vector<string>>& reverseTable, unordered_map<string, CodonRecord>& codonTable) {
+void lookupSynonymousCodons(unordered_map<char, vector<string>>& reverseTable, unordered_map<string,
+                            CodonRecord>& codonTable) {
     char code;
     cout << "\nEnter 1-letter IUPAC amino acid code: ";
     cin >> code;
