@@ -305,7 +305,21 @@ int buildMutationGraph(const unordered_map<string, CodonRecord>& codonTable,
                 unordered_map<string, CodonRecord>::const_iterator dstIt = codonTable.find(dstCodon);
                 if (dstIt != codonTable.end()) {
                     const CodonRecord& dstRec = dstIt->second;
-                    double baseCost
+                    double baseCost = isTransition(srcCodon[pos], bases[b]) ? 1.0 : 2.5;
+                    double hydroShift = fabs(srcRec.getHydropathyIndex() - dstRec.getHydropathyIndex());
+                    double weight = baseCost + (0.5 * hydroShift);
+
+                    string mutLabel = "Missense";
+                    if (srcRec.getOneLetterCode() == dstRec.getOneLetterCode()) {
+                        mutLabel = "Silent";
+                    } else if (dstRec.getOneLetterCode() == '*') {
+                        mutLabel = "Nonsense";
+                        weight += 10.0;
+                    } else if (srcRec.getOneLetterCode() == '*') {
+                        mutLabel = "Readthrough";
+                        weight += 8.0;
+                    }
+                    
                 }
             }
         }
