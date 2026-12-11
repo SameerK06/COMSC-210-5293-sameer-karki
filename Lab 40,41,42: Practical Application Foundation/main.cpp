@@ -68,7 +68,7 @@ public:
 
 struct MutationEdge {
     string targetCodon;
-    int nucleotidePosition;
+    int nucleotidePos;
     char fromBase;
     char toBase;
     string mutationType;
@@ -292,7 +292,7 @@ int buildMutationGraph(const unordered_map<string, CodonRecord>& codonTable,
                       unordered_map<string, vector<MutationEdge>>& mutationGraph) {
     char bases[4] = {'U', 'C', 'A', 'G'};
     int totalEdges = 0;
-    for (unordered_map<string, CodonRecord>::const_iterator it = codonTable.begin(); it != codonTable.end(); i++) {
+    for (unordered_map<string, CodonRecord>::const_iterator it = codonTable.begin(); it != codonTable.end(); it++) {
         const string& srcCodon = it->first;
         const CodonRecord& srcRec = it->second;
         for (int pos = 0; pos < 3; pos++) {
@@ -319,9 +319,18 @@ int buildMutationGraph(const unordered_map<string, CodonRecord>& codonTable,
                         mutLabel = "Readthrough";
                         weight += 8.0;
                     }
-                    
+                    MutationEdge edge;
+                    edge.targetCodon = dstCodon;
+                    edge.nucleotidePos = pos + 1;
+                    edge.fromBase = srcCodon[pos];
+                    edge.toBase = bases[b];
+                    edge.mutationType = mutLabel;
+                    edge.cost = weight;
+                    mutationGraph[srcCodon].push_back(edge);
+                    totalEdges++;
                 }
             }
         }
     }
+    return totalEdges;
 }
