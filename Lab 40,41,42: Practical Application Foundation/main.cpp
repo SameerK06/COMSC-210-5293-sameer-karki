@@ -395,5 +395,32 @@ void findShortestMutationPath(const unordered_map<string, CodonRecord>& codonTab
             }
         }
     }
-    if (dist.)
+    if (dist[endCodon] == 1e9) {
+        cout << "   [ERROR] No evolutionary path found.\n";
+        return; 
+    }
+    vector<string> pathCodons;
+    vector<MutationEdge> pathSteps;
+    string curr = endCodon;
+    while (curr != startCodon) {
+        pathCodons.push_back(curr);
+        pathSteps.push_back(parentEdge[curr]);
+        curr = parentCodon[curr];
+    }
+    pathCodons.push_back(startCodon);
+    cout << "\n--- Dijkstra Minimum-Cost Evolutionary Pathway (" << startCodon << " -> " << endCodon << ") ---\n";
+    cout << "Total Biochemical Transition Cost : " << dist[endCodon] << "\n";
+    cout << "Single-Nucleotide Steps Required  : " << pathSteps.size() << "\n\n";
+    int steps = static_cast<int>(pathSteps.size());
+    for (int i = steps - 1; i >= 0; i--) {
+        string fromC = pathCodons[i + 1];
+        string toC = pathCodons[i];
+        const MutationEdge& step = pathSteps[i];
+        const CodonRecord& fromRec = codonTable.find(fromC)->second;
+        const CodonRecord& toRec = codonTable.find(toC)->second;
+        cout << "  Step " << (steps - i) << ": " << fromC << " (" << fromRec.getStandardAminoAcid() << ")"
+             << " ---> " << toC << " (" << toRec.getStandardAminoAcid() << ")\n"
+             << "          Pos " << step.nucleotidePos << " [" << step.fromBase << "->" << step.toBase << "] | "
+             << step.mutationType << " | Step Cost: " << step.cost << "\n";
+    }
 }
