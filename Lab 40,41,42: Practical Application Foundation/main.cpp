@@ -102,12 +102,16 @@ void printMenu();
 int main() {
     unordered_map<string, CodonRecord> codonTable;
     unordered_map<char, vector<string>> reverseTable;
+    unordered_map<string, vector<MutationEdge> > mutationGraph;
     int loaded = loadCodonDatabase("genetic_code.txt", codonTable, reverseTable);
     if (loaded <= 0) {
         cout << "   [ERROR] Failed to load codon database.\n";
         return 1;
     }
     cout << "   [INFO] Loaded " << loaded << " codon records.\n";
+    int edgeCount = buildMutationGraph(codonTable, mutationGraph);
+    cout << "   [INFO] Built Weighted Directed Mutation Graph (" << mutationGraph.size()
+         << " vertices, " << edgeCount << " edges).\n";
     int choice = 0;
     while (choice != 8) {
         printMenu();
@@ -123,7 +127,9 @@ int main() {
             lookupSynonymousCodons(reverseTable, codonTable);
         } else if (choice == 3) {
             translateOpenReadingFrame(codonTable);
-        } else if (choice >= 4 && choice <= 7) {
+        } else if (choice == 4) {
+            findShortestMutationPath(codonTable, mutationGraph);
+        } else if (choice >= 5 && choice <= 7) {
             cout << "\n   [NOTICE] This module is coming soon (scheduled for Labs 41 and 42).\n";
         } else if (choice == 8) {
             cout << "\n   [INFO] Exiting Genetic Code Analyzer. Session complete.\n";
@@ -269,8 +275,8 @@ void printMenu() {
     cout << "  1. Lookup Codon Record\n";
     cout << "  2. Reverse-Translate Amino Acid\n";
     cout << "  3. Translate mRNA Strand\n";
+    cout << "  4. Shortest Evolutionary Mutation Path\n";
     cout << "  [Graph, Heap, BST & Stack Modules - Planned]\n";
-    cout << "  4. Shortest Evolutionary Mutation Path (Weighted Graph - coming soon)\n";
     cout << "  5. Rank Patient Transcript Variants by Risk (Max-Heap - coming soon)\n";
     cout << "  6. Hydropathy & Stability Range Query (BST Index - coming soon)\n";
     cout << "  7. Simulate Point Mutation & Rollback Edit (Undo Stack - coming soon)\n";
