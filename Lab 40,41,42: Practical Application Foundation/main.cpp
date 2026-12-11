@@ -91,7 +91,6 @@ struct VariantImpact {
     string mutantCodon;
     string effectClass;
     double riskScore;
-
     bool operator<(const VariantImpact& other) const {
         return riskScore < other.riskScore;
     }
@@ -473,4 +472,21 @@ int loadTranscriptDatabase(const string& filename, vector<TranscriptRecord>& tra
     }
     inFile.close();
     return count;
+}
+
+VariantImpact evaluateCodonChange(const string& varID, const string& gene, int codonIdx,
+                                  const CodonRecord& wt, const CodonRecord& mut) {
+    VariantImpact impact;
+    impact.variantID = varID;
+    impact.geneSymbol = gene;
+    impact.codonPosition = codonIdx;
+    impact.wildCodon = wt.getCodon();
+    impact.mutantCodon = mut.getCodon();
+    double hydroDelta = fabs(wt.getHydropathyIndex() - mut.getHydropathyIndex());
+    double usageDrop = 0.0;
+    if (wt.getCodonUsageFreq() > mut.getCodonUsageFreq()) {
+        usageDrop = (wt.getCodonUsageFreq() - mut.getCodonUsageFreq()) * 0.25;
+    }
+    double baseSeverity = static_cast<double>(mut.getPathogenicityWeight()) * 5.0;
+    
 }
