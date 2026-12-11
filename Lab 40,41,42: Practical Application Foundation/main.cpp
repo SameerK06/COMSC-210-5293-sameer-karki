@@ -645,6 +645,7 @@ void queryHydropathyRange(const unordered_map<string, CodonRecord>& codonTable,
         cout << "   [ERROR] Minimum hydropathy (" << minHydro << ") cannot exceed maximum (" << maxHydro << ").\n";
         return;
     }
+    map<double, vector<string>>::const_iterator lowIt = hydropathyBST.
 }
 
 
