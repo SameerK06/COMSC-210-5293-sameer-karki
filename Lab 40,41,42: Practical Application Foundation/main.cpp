@@ -6,7 +6,7 @@
 #include <queue>
 #include <cmath>
 #include <map>
-#include
+#include <stack>
 
 using namespace std;
 
@@ -103,6 +103,11 @@ struct TranscriptRecord {
     string geneSymbol;
     string wildTypeMRNA;
     string mutantMRNA;
+};
+
+struct SequenceStack {
+    string sequence;
+    string actionDescription;
 };
 
 // Structure 4
