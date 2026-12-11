@@ -83,6 +83,20 @@ struct DijkstraNode {
     }
 };
 
+struct VariantImpact {
+    string variantID;
+    string geneSymbol;
+    int codonPosition;
+    string wildCodon;
+    string mutantCodon;
+    string effectClass;
+    double riskScore;
+
+    bool operator<(const VariantImpact& other) const {
+        return riskScore < other.riskScore;
+    }
+};
+
 // Structure 2
 bool isTransition(char b1, char b2);
 int buildMutationGraph(const unordered_map<string, CodonRecord>& codonTable,
