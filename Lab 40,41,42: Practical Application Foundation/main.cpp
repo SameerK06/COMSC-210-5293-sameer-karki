@@ -113,6 +113,8 @@ struct SequenceStack {
 // Structure 5
 string translateQuickPeptide(const string& rna, const unordered_map<string, CodonRecord>& codonTable);
 bool isValidRNASequence(const string& rna);
+void simulateMutationWithUndo(const unordered_map<string, CodonRecord>& codonTable,
+                              const vector<TranscriptRecord>& transcripts);
 
 // Structure 4
 void buildHydropathyBST(const unordered_map<string, CodonRecord>& codonTable,
