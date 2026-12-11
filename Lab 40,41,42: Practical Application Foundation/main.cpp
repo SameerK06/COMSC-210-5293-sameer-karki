@@ -136,6 +136,7 @@ int main() {
     unordered_map<char, vector<string>> reverseTable;
     unordered_map<string, vector<MutationEdge> > mutationGraph;
     vector<TranscriptRecord> transcripts;
+    map<double, vector<string>> hydropathyBST;
     int loaded = loadCodonDatabase("genetic_code.txt", codonTable, reverseTable);
     if (loaded <= 0) {
         cout << "   [ERROR] Failed to load codon database.\n";
@@ -151,6 +152,9 @@ int main() {
     int edgeCount = buildMutationGraph(codonTable, mutationGraph);
     cout << "   [INFO] Built Weighted Directed Mutation Graph (" << mutationGraph.size()
          << " vertices, " << edgeCount << " edges).\n";
+    buildHydropathyBST(codonTable, hydropathyBST);
+    cout << "   [INFO] Indexed " << hydropathyBST.size() 
+         << " distinct hydropathy keys into Binary Search Tree (std::map).\n"; // bit over in my screen so new line
     int choice = 0;
     while (choice != 8) {
         printMenu();
@@ -669,5 +673,3 @@ void queryHydropathyRange(const unordered_map<string, CodonRecord>& codonTable,
         cout << "Total Matching Codons Retrieved in Sorted BST Order: " << matchCount << "\n";
     }
 }
-
-
