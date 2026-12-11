@@ -354,14 +354,46 @@ void findShortestMutationPath(const unordered_map<string, CodonRecord>& codonTab
         return;
     }
     unordered_map<string, double> dist;
-    unordered_map<string, string> parentCode;
+    unordered_map<string, string> parentCodon;
     unordered_map<string, MutationEdge> parentEdge;
     for (unordered_map<string, CodonRecord>::const_iterator it = codonTable.begin(); it != codonTable.end(); it++) {
         dist[it->first] = 1e9; // Large Value (make it a constant later on)
     }
-    priority_queue<pair<double, string>, vector<pair<double, string>>, greater<pair<double, string>>> pq;
+    priority_queue<DijkstraNode, vector<DijkstraNode>, greater<DijkstraNode>> pq;
     dist[startCodon] = 0.0;
     DijkstraNode startNode;
     startNode.codon = startCodon;
+    startNode.dist = 0.0;
+    pq.push(startNode);
     
+    while (!pq.empty()) {
+        DijkstraNode current = pq.top();
+        pq.pop();
+        if (current.dist > dist[current.codon]) {
+            continue;
+        }
+        if (current.codon == endCodon) {
+            break;
+        }
+        unordered_map<string, vector<MutationEdge>>::const_iterator adjIt = mutationGraph.find(current.codon);
+        if (adjIt == mutationGraph.end()) {
+            continue;
+        }
+        const vector<MutationEdge>& edges = adjIt->second;
+        int edgeCount = static_cast<int>(edges.size());
+        for (int i = 0; i < edgeCount; i++) {
+            const MutationEdge& e = edges[i];
+            double nextDist = current.dist + e.cost;
+            if (nextDist < dist[e.targetCodon]) {
+                dist[e.targetCodon] = nextDist;
+                parentCodon[e.targetCodon] = current.codon;
+                parentEdge[e.targetCodon] = e;
+                DijkstraNode nextNode;
+                nextNode.codon = e.targetCodon;
+                nextNode.dist = nextDist;
+                pq.push(nextNode);
+            }
+        }
+    }
+    if (dist.)
 }
