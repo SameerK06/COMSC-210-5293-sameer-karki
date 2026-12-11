@@ -291,4 +291,23 @@ bool isTransition(char b1, char b2) {
 int buildMutationGraph(const unordered_map<string, CodonRecord>& codonTable,
                       unordered_map<string, vector<MutationEdge>>& mutationGraph) {
     char bases[4] = {'U', 'C', 'A', 'G'};
+    int totalEdges = 0;
+    for (unordered_map<string, CodonRecord>::const_iterator it = codonTable.begin(); it != codonTable.end(); i++) {
+        const string& srcCodon = it->first;
+        const CodonRecord& srcRec = it->second;
+        for (int pos = 0; pos < 3; pos++) {
+            for (int b = 0; b < 4; b++) {
+                if (bases[b] == srcCodon[pos]) {
+                    continue;
+                }
+                string dstCodon = srcCodon;
+                dstCodon[pos] = bases[b];
+                unordered_map<string, CodonRecord>::const_iterator dstIt = codonTable.find(dstCodon);
+                if (dstIt != codonTable.end()) {
+                    const CodonRecord& dstRec = dstIt->second;
+                    double baseCost
+                }
+            }
+        }
+    }
 }
