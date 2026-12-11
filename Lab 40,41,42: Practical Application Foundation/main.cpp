@@ -105,7 +105,8 @@ struct TranscriptRecord {
 };
 
 // Structure 4
-
+void buildHydropathyBST(const unordered_map<string, CodonRecord>& codonTable,
+                        map<double, vector<string>>& hydropathyBST);
 // Structure 2
 bool isTransition(char b1, char b2);
 int buildMutationGraph(const unordered_map<string, CodonRecord>& codonTable,
