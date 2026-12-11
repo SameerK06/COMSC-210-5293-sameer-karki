@@ -645,7 +645,21 @@ void queryHydropathyRange(const unordered_map<string, CodonRecord>& codonTable,
         cout << "   [ERROR] Minimum hydropathy (" << minHydro << ") cannot exceed maximum (" << maxHydro << ").\n";
         return;
     }
-    map<double, vector<string>>::const_iterator lowIt = hydropathyBST.
+    map<double, vector<string>>::const_iterator lowIt = hydropathyBST.lower_bound(minHydro);
+    map<double, vector<string>>::const_iterator highIt = hydropathyBST.upper_bound(maxHydro);
+    int matchCount = 0;
+    cout << "\n=== BST Ordered Range Results [" << minHydro << " to " << maxHydro << "] ===\n";
+    for (map<double, vector<string>>::const_iterator it = lowIt; it != highIt; it++) {
+        const vector<string>& codons = it->second;
+        int total = static_cast<int>(codons.size());
+        for (int i = 0; i < total; i++) {
+            unordered_map<string, CodonRecord>::const_iterator recIt = codonTable.find(codons[i]);
+            if (recIt != codonTable.end()) {
+                const CodonRecord& record = recIt->second;
+                
+            }
+        }
+    }
 }
 
 
