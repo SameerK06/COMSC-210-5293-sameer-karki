@@ -110,6 +110,12 @@ int buildMutationGraph(const unordered_map<string, CodonRecord>& codonTable,
                        unordered_map<string, vector<MutationEdge>>& mutationGraph);
 void findShortestPath(const unordered_map<string, CodonRecord>& codonTable,
                       const unordered_map<string, vector<MutationEdge>>& mutationGraph);
+// Structure 3
+int loadTranscriptDatabase(const string& filename, vector<TranscriptRecord>& transcripts);
+VariantImpact evaluateCodonChange(const string& varID, const string& gene, int codonIdx,
+                                  const CodonRecord& wt, const CodonRecord& mut);
+void rankTranscriptVariants(const unordered_map<string, CodonRecord>& codonTable,
+                            const vector<TranscriptRecord>& transcripts);
 // Day 1 function prototypes
 string toUpperRNA(const string& input);
 int loadCodonDatabase(const string& filesname, unordered_map<string, CodonRecord>& codonTable,
