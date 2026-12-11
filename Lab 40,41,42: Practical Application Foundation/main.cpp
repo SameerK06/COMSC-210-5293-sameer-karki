@@ -714,7 +714,7 @@ string translateQuickPeptide(const string& rna, const unordered_map<string, Codo
             peptide += it->second.getOneLetterCode();
         }
     }
-    return pepti
+    return peptide;
 }
 
 
