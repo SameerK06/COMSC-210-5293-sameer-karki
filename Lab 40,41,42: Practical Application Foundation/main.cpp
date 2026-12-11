@@ -663,6 +663,11 @@ void queryHydropathyRange(const unordered_map<string, CodonRecord>& codonTable,
             }
         }
     }
+    if (matchCount == 0) {
+        cout << "   [INFO] No codons found in the specified hydropathy window.\n";
+    } else {
+        cout << "Total Matching Codons Retrieved in Sorted BST Order: " << matchCount << "\n";
+    }
 }
 
 
