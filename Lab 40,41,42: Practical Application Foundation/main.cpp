@@ -703,7 +703,18 @@ bool isValidRNASequence(const string& rna) {
 }
 
 string translateQuickPeptide(const string& rna, const unordered_map<string, CodonRecord>& codonTable) {
-    
+    string peptide = "";
+    int len = static_cast<int>(rna.size());
+    for (int i = 0; i < len; i += 3) {
+        string triplet = rna.substr(i, 3);
+        unordered_map<string, CodonRecord>::const_iterator it = codonTable.find(triplet);
+        if (it == codonTable.end()) {
+            peptide += '?';
+        } else {
+            peptide += it->second.getOneLetterCode();
+        }
+    }
+    return pepti
 }
 
 
