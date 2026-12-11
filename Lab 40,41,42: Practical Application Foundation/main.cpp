@@ -488,5 +488,26 @@ VariantImpact evaluateCodonChange(const string& varID, const string& gene, int c
         usageDrop = (wt.getCodonUsageFreq() - mut.getCodonUsageFreq()) * 0.25;
     }
     double baseSeverity = static_cast<double>(mut.getPathogenicityWeight()) * 5.0;
-    
+    if (codonIdx == 1 && wt.getCodon() == "AUG" && mut.getCodon() != "AUG") {
+        impact.effectClass = "START-LOSS (Frameshift/Null)";
+        impact.riskScore = 95.0 + hydroDelta;
+    } else if (wt.getOneLetterCode() != '*' && mut.getOneLetterCode() == '*') {
+        impact.effectClass = "NONSENSE (Premature Stop)";
+        impact.riskScore = 85.0 + baseSeverity * 0.2 + hydroDelta;
+    } else if (wt.getOneLetterCode() == '*' && mut.getOneLetterCode() != '*') {
+        impact.effectClass = "STOP-LOSS (Readthrough)";
+        impact.riskScore = 75.0 + hydroDelta;
+    } else if (wt.getOneLetterCode() != mut.getOneLetterCode()) {
+        if (wt.getSideChainClass() != mut.getSideChainClass()) {
+            impact.effectClass = "RADICAL MISSENSE (" + wt.getSideChainClass() + "->" + mut.getSideChainClass() + ")";
+            impact.riskScore = baseSeverity + (hydroDelta * 4.5) + usageDrop + 15.0;
+        } else {
+            impact.effectClass = "CONSERVATIVE MISSENSE";
+            impact.riskScore = baseSeverity + (hydroDelta * 2.5) + usageDrop;
+        }
+    } else {
+        impact.effectClass = "SILENT / WOBBLE";
+        impact.riskScore = (baseSeverity * 0.2) + usageDrop;
+    }
+    return impact;
 }
