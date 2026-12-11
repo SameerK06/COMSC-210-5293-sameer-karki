@@ -702,5 +702,9 @@ bool isValidRNASequence(const string& rna) {
     return true;
 }
 
+string translateQuickPeptide(const string& rna, const unordered_map<string, CodonRecord>& codonTable) {
+    
+}
+
 
 
