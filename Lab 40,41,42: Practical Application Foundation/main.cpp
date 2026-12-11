@@ -687,3 +687,20 @@ void queryHydropathyRange(const unordered_map<string, CodonRecord>& codonTable,
         cout << "Total Matching Codons Retrieved in Sorted BST Order: " << matchCount << "\n";
     }
 }
+
+bool isValidRNASequence(const string& rna) {
+    int len = static_cast<int>(rna.size());
+    if (len == 0) {
+        return false;
+    }
+    for (int i = 0; i < len; i++) {
+        char ch = rna[i];
+        if (ch != 'A' && ch != 'U' && ch != 'C' && ch != 'G') {
+            return false;
+        }
+    }
+    return true;
+}
+
+
+
