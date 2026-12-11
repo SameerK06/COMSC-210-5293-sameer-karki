@@ -612,3 +612,13 @@ void rankTranscriptVariants(const unordered_map<string, CodonRecord>& codonTable
         rank++;
     }
 }
+
+void buildHydropathyBST(const unordered_map<string, CodonRecord>& codonTable,
+                        map<double, vector<string>>& hydropathyBST) {
+    for (unordered_map<string, CodonRecord>::const_iterator it = codonTable.begin(); it != codonTable.end(); it++) {
+        double hydro = it->second.getHydropathyIndex();
+        hydropathyBST[hydro].push_back(it->first);
+    }
+}
+
+
