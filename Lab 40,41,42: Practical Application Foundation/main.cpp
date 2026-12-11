@@ -579,4 +579,21 @@ void rankTranscriptVariants(const unordered_map<string, CodonRecord>& codonTable
         cout << "   [INFO] No codon-level differences detected between wild-type and mutant sequences.\n";
         return;
     }
+    int topN = 10;
+    cout << "How many top-ranked variants would you like to see: ";
+    cin >> topN;
+    if (topN <= 0) {
+        topN = 5;
+    }
+    cout << "\n=== Max-Heap Priority Queue Output (Highest Pathogenicity First) ===\n";
+    int rank = 1;
+    while (!riskHeap.empty() && rank <= topN) {
+        VariantImpact topVar = riskHeap.top();
+        riskHeap.pop();
+        cout << "  #" << rank << " [" << topVar.variantID << " | Gene: " << topVar.geneSymbol << "]"
+             << " Risk Score: " << topVar.riskScore << "\n"
+             << "      Codon #" << topVar.codonPosition << ": " << topVar.wildCodon
+             << " -> " << topVar.mutantCodon << " | Class: " << topVar.effectClass << "\n";
+        rank++;
+    }
 }
