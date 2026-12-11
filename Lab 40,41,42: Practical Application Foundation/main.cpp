@@ -511,3 +511,72 @@ VariantImpact evaluateCodonChange(const string& varID, const string& gene, int c
     }
     return impact;
 }
+
+void rankTranscriptVariants(const unordered_map<string, CodonRecord>& codonTable,
+                            const vector<TranscriptRecord>& transcripts) {
+    int subChoice = 1;
+    cout << "\n--- Clinical Variant Risk Max-Heap Analyzer ---\n";
+    cout << "  1. Batch-Rank All Loaded Patient Transcripts (" << transcripts.size() << " records)\n";
+    cout << "  2. Analyze Custom Wild-Type vs. Mutant mRNA Pair\n";
+    cout << "Select mode (1-2): ";
+    cin >> subChoice;
+    priority_queue<VariantImpact> riskHeap;
+    if (subChoice == 1) {
+        if (transcripts.empty()) {
+            cout << "   [ERROR] No batch transcripts loaded from transcripts.txt.\n";
+            return;
+        }
+        int totalRecs = static_cast<int>(transcripts.size());
+        for (int t = 0; t < totalRecs; t++) {
+            const TranscriptRecord& tr = transcripts[t];
+            int minLen = static_cast<int>(tr.wildTypeMRNA.length() < tr.mutantMRNA.length()
+                                          ? tr.wildTypeMRNA.length() : tr.mutantMRNA.length());
+            for (int i = 0; i <= minLen - 3; i += 3) {
+                string wtTriplet = tr.wildTypeMRNA.substr(i, 3);
+                string mutTriplet = tr.mutantMRNA.substr(i, 3);
+                if (wtTriplet != mutTriplet) {
+                    unordered_map<string, CodonRecord>::const_iterator wtIt = codonTable.find(wtTriplet);
+                    unordered_map<string, CodonRecord>::const_iterator mutIt = codonTable.find(mutTriplet);
+                    if (wtIt != codonTable.end() && mutIt != codonTable.end()) {
+                        VariantImpact imp = evaluateCodonChange(tr.variantID, tr.geneSymbol, (i / 3) + 1,
+                                                                wtIt->second, mutIt->second);
+                        riskHeap.push(imp);
+                    }
+                }
+            }
+        }
+    } else if (subChoice == 2) {
+        string gene;
+        string wtSeq;
+        string mutSeq;
+        cout << "Enter gene symbol: ";
+        cin >> gene;
+        cout << "Enter wild-type mRNA sequence: ";
+        cin >> wtSeq;
+        cout << "Enter mutant mRNA sequence: ";
+        cin >> mutSeq;
+        wtSeq = toUpperRNA(wtSeq);
+        mutSeq = toUpperRNA(mutSeq);
+        int minLen = static_cast<int>(wtSeq.length() < mutSeq.length() ? wtSeq.length() : mutSeq.length());
+        for (int i = 0; i <= minLen - 3; i += 3) {
+            string wtTriplet = wtSeq.substr(i, 3);
+            string mutTriplet = mutSeq.substr(i, 3);
+            if (wtTriplet != mutTriplet) {
+                unordered_map<string, CodonRecord>::const_iterator wtIt = codonTable.find(wtTriplet);
+                unordered_map<string, CodonRecord>::const_iterator mutIt = codonTable.find(mutTriplet);
+                if (wtIt != codonTable.end() && mutIt != codonTable.end()) {
+                    VariantImpact imp = evaluateCodonChange("CUSTOM-01", gene, (i / 3) + 1,
+                                                            wtIt->second, mutIt->second);
+                    riskHeap.push(imp);
+                }
+            }
+        }
+    } else {
+        cout << "   [ERROR] Invalid mode selected.\n";
+        return;
+    }
+    if (riskHeap.empty()) {
+        cout << "   [INFO] No codon-level differences detected between wild-type and mutant sequences.\n";
+        return;
+    }
+}
