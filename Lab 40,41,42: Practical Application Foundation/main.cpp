@@ -73,6 +73,14 @@ struct MutationEdge {
     double cost;
 };
 
+struct DijkstraNode {
+    string codon;
+    double dist;
+    bool operator>(const DijkstraNode& other) const {
+        return this->dist > other.dist;
+    }
+};
+
 string toUpperRNA(const string& input);
 int loadCodonDatabase(const string& filesname, unordered_map<string, CodonRecord>& codonTable,
                       unordered_map<char, vector<string>>& reverseTable);
