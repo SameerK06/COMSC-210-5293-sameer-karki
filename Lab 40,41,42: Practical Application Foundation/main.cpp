@@ -81,6 +81,11 @@ struct DijkstraNode {
     }
 };
 
+// Structure 2
+bool isTransition(char b1, char b2);
+int buildMutationGraph(const unordered_map<string, CodonRecord>& codonTable,
+                       unordered_map<string, vector<MutationEdge>>& mutationGraph);
+void findShortestPath(const unordered_map<string, vector)
 string toUpperRNA(const string& input);
 int loadCodonDatabase(const string& filesname, unordered_map<string, CodonRecord>& codonTable,
                       unordered_map<char, vector<string>>& reverseTable);
