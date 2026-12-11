@@ -334,3 +334,34 @@ int buildMutationGraph(const unordered_map<string, CodonRecord>& codonTable,
     }
     return totalEdges;
 }
+
+void findShortestMutationPath(const unordered_map<string, CodonRecord>& codonTable,
+                              const unordered_map<string, vector<MutationEdge>>& mutationGraph) {
+    string startCodon, endCodon;
+    cout << "\nEnter starting wild-type codon: ";
+    cin >> startCodon;
+    cout << "Enter target mutant codon: ";
+    cin >> endCodon;
+    startCodon = toUpperRNA(startCodon);
+    endCodon = toUpperRNA(endCodon);
+    if (codonTable.find(startCodon) == codonTable.end() ||
+        codonTable.find(endCodon) == codonTable.end()) {
+        cout << "   [ERROR] One or both codons are invalid 3-base RNA triplets.\n";
+        return;
+    }
+    if (startCodon == endCodon) {
+        cout << "\n   [INFO] Source and target codons are identical (" << startCodon << "). Cost = 0.0\n";
+        return;
+    }
+    unordered_map<string, double> dist;
+    unordered_map<string, string> parentCode;
+    unordered_map<string, MutationEdge> parentEdge;
+    for (unordered_map<string, CodonRecord>::const_iterator it = codonTable.begin(); it != codonTable.end(); it++) {
+        dist[it->first] = 1e9; // Large Value (make it a constant later on)
+    }
+    priority_queue<pair<double, string>, vector<pair<double, string>>, greater<pair<double, string>>> pq;
+    dist[startCodon] = 0.0;
+    DijkstraNode startNode;
+    startNode.codon = startCodon;
+    
+}
