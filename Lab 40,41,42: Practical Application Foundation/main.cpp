@@ -3,6 +3,8 @@
 #include <string>
 #include <vector>
 #include <unordered_map>
+#include <queue>
+#include <cmath>
 
 using namespace std;
 
@@ -284,4 +286,9 @@ bool isTransition(char b1, char b2) {
         return true;
     }
     return false;
+}
+
+int buildMutationGraph(const unordered_map<string, CodonRecord>& codonTable,
+                      unordered_map<string, vector<MutationEdge>>& mutationGraph) {
+    char bases[4] = {'U', 'C', 'A', 'G'};
 }
