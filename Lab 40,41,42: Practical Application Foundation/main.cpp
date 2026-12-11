@@ -64,6 +64,15 @@ public:
     }
 };
 
+struct MutationEdge {
+    string targetCodon;
+    int nucleotidePosition;
+    char fromBase;
+    char toBase;
+    string mutationType;
+    double cost;
+};
+
 string toUpperRNA(const string& input);
 int loadCodonDatabase(const string& filesname, unordered_map<string, CodonRecord>& codonTable,
                       unordered_map<char, vector<string>>& reverseTable);
