@@ -717,5 +717,9 @@ string translateQuickPeptide(const string& rna, const unordered_map<string, Codo
     return peptide;
 }
 
-
-
+void simulateMutationWithUndo(const unordered_map<string, CodonRecord>& codonTable,
+                              const vector<TranscriptRecord>& transcripts) {
+    string activeSeq = "AUGGUGCACCUGACUCCUGAGGAGAAG";
+    string activeLabel = "HBB-Default";
+     
+}
