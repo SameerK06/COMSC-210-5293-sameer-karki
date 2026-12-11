@@ -634,6 +634,13 @@ void queryHydropathyRange(const unordered_map<string, CodonRecord>& codonTable,
         cout << "   [ERROR] Invalid numeric value for minimum hydropathy.\n";
         return;
     }
+    cout << "Enter maximum hydropathy: ";
+    if (!(cin >> maxHydro)) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "   [ERROR] Invalid numeric value for maximum hydropathy.\n";
+        return;
+    }
 }
 
 
