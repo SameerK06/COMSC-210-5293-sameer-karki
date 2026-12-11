@@ -87,6 +87,7 @@ int buildMutationGraph(const unordered_map<string, CodonRecord>& codonTable,
                        unordered_map<string, vector<MutationEdge>>& mutationGraph);
 void findShortestPath(const unordered_map<string, CodonRecord>& codonTable,
                       const unordered_map<string, vector<MutationEdge>>& mutationGraph);
+// Day 1 function prototypes
 string toUpperRNA(const string& input);
 int loadCodonDatabase(const string& filesname, unordered_map<string, CodonRecord>& codonTable,
                       unordered_map<char, vector<string>>& reverseTable);
@@ -273,4 +274,14 @@ void printMenu() {
     cout << "  7. Simulate Point Mutation & Rollback Edit (Undo Stack - coming soon)\n";
     cout << "  8. Exit Program\n";
     cout << "Select an option (1-8): ";
+}
+
+bool isTransition(char b1, char b2) {
+    if ((b1 == 'A' && b2 == 'G') || (b1 == 'G' && b2 == 'A')) {
+        return true;
+    }
+    if ((b1 == 'C' && b2 == 'U') || (b1 == 'U' && b2 == 'C')) {
+        return true;
+    }
+    return false;
 }
