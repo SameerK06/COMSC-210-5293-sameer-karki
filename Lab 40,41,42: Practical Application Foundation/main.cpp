@@ -722,6 +722,8 @@ void simulateMutationWithUndo(const unordered_map<string, CodonRecord>& codonTab
     string activeSeq = "AUGGUGCACCUGACUCCUGAGGAGAAG";
     string activeLabel = "HBB-Default";
     if (!transcripts.empty()) {
-        
+        activeSeq = transcripts[0].wildTypeMRNA;
+        activeLabel = transcripts[0].variantID + " (" + transcripts[0].geneSymbol + ")";
     }
+    
 }
