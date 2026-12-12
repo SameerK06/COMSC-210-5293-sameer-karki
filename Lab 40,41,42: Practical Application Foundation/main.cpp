@@ -705,7 +705,7 @@ bool isValidRNASequence(const string& rna) {
 string translateQuickPeptide(const string& rna, const unordered_map<string, CodonRecord>& codonTable) {
     string peptide = "";
     int len = static_cast<int>(rna.size());
-    for (int i = 0; i < len; i += 3) {
+    for (int i = 0; i <= len; i += 3) {
         string triplet = rna.substr(i, 3);
         unordered_map<string, CodonRecord>::const_iterator it = codonTable.find(triplet);
         if (it == codonTable.end()) {
@@ -751,6 +751,7 @@ void simulateMutationWithUndo(const unordered_map<string, CodonRecord>& codonTab
             string newSeq;
             cout << "Enter new mRNA/cDNA sequence: ";
             cin >> newSeq;
+            newSeq = toUpperRNA(newSeq);
             if (!isValidRNASequence(newSeq) || newSeq.length() < 3) {
                 cout << "   [ERROR] Sequence must have at least 3 valid nucleotides (A, U, C, G, T)\n";
                 continue;
