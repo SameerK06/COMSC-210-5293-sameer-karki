@@ -727,7 +727,7 @@ void simulateMutationWithUndo(const unordered_map<string, CodonRecord>& codonTab
     }
     stack<SequenceState> editStack;
     int simChoice = 0;
-    while (simChoice) {
+    while (simChoice != 6) {
         cout << "\n--- Interactive Point-Mutation ---\n";
         cout << "  Active Transcript : " << activeLabel << "\n";
         cout << "  Current mRNA      : " << activeSeq << " (Length: " << activeSeq.length() << " nt)\n";
