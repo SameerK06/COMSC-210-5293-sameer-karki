@@ -337,8 +337,7 @@ void printMenu() {
     cout << "  4. Shortest Evolutionary Mutation Path\n";
     cout << "  5. Rank Patient Transcript Variants by Risk\n";
     cout << "  6. Hydropathy & Stability Range Query\n";
-    cout << "  [Stack Modules - Planned]\n";
-    cout << "  7. Simulate Point Mutation & Rollback Edit (Undo Stack - coming soon)\n";
+    cout << "  7. Simulate Point Mutation & Rollback Edit\n";
     cout << "  8. Exit Program\n";
     cout << "Select an option (1-8): ";
 }
