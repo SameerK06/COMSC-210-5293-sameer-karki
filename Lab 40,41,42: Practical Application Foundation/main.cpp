@@ -829,7 +829,14 @@ void simulateMutationWithUndo(const unordered_map<string, CodonRecord>& codonTab
                 cin.ignore(10000, '\n');
                 cout << "   [ERROR] Deletion position out of range (1-" << maxPos << ").\n";
                 continue;
-            } 
+            }
+            char removed = activeSeq[pos - 1];
+            SequenceState prev;
+            prev.sequence = activeSeq;
+            prev.actionDescription = "Deleted '" + string(1, removed) + "' at pos " + to_string(pos);
+            editStack.push(prev);
+            activeSeq.erase(pos - 1, 1);
+            cout << "   [INFO] " << prev.actionDescription << ". State saved to Undo Stack\n";
         }
     }
 }
