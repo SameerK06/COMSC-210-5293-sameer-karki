@@ -189,7 +189,7 @@ int main() {
         } else if (choice == 6) {
             queryHydropathyRange(codonTable, hydropathyBST);
         } else if ( choice == 7) {
-            cout << "\n   [NOTICE] This module is coming soon (scheduled for Lab 42).\n";
+            simulateMutationWithUndo(codonTable, transcripts);
         } else if (choice == 8) {
             cout << "\n   [INFO] Exiting Genetic Code Analyzer. Session complete.\n";
         } else {
