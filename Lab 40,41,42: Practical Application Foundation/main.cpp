@@ -105,7 +105,7 @@ struct TranscriptRecord {
     string mutantMRNA;
 };
 
-struct SequenceStack {
+struct SequenceState {
     string sequence;
     string actionDescription;
 };
@@ -725,5 +725,36 @@ void simulateMutationWithUndo(const unordered_map<string, CodonRecord>& codonTab
         activeSeq = transcripts[0].wildTypeMRNA;
         activeLabel = transcripts[0].variantID + " (" + transcripts[0].geneSymbol + ")";
     }
-    
+    stack<SequenceState> editStack;
+    int simChoice = 0;
+    while (simChoice) {
+        cout << "\n--- Interactive Point-Mutation ---\n";
+        cout << "  Active Transcript : " << activeLabel << "\n";
+        cout << "  Current mRNA      : " << activeSeq << " (Length: " << activeSeq.length() << " nt)\n";
+        cout << "  Frame +1 Peptide  : " << translateQuickPeptide(activeSeq, codonTable) << "\n";
+        cout << "  Undo Stack Depth  : " << editStack.size() << " saved state(s)\n";
+        cout << "  ------------------------------------------------------------\n";
+        cout << "  1. Load Custom mRNA Sequence\n";
+        cout << "  2. Apply Point Substitution (1-based position)\n";
+        cout << "  3. Insert Single Nucleotide (Frameshift)\n";
+        cout << "  4. Delete Single Nucleotide (Frameshift)\n";
+        cout << "  5. Undo Last Mutation (Pop Undo Stack)\n";
+        cout << "  6. Return to Main Menu\n";
+        cout << "Select simulator action (1-6): ";
+        if (!(cin >> simChoice)) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "   [ERROR] Invalid input. Enter a number from 1 to 6.\n";
+            continue;
+        }
+        if (simChoice == 1) {
+            string newSeq;
+            cout << "Enter new mRNA/cDNA sequence: ";
+            cin >> newSeq;
+            if (!isValidRNASequence(newSeq) || newSeq.length() < 3) {
+                
+            }
+        }
+    }
+
 }
