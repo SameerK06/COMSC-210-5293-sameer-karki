@@ -792,6 +792,8 @@ void simulateMutationWithUndo(const unordered_map<string, CodonRecord>& codonTab
             editStack.push(prev);
             activeSeq[pos - 1] = newBase;
             cout << "   [INFO] Applied " << prev.actionDescription << ". State saved to Undo Stack\n";
+        } else if (simChoice == 3) {
+            int pos = 0;
         }
     }
 }
