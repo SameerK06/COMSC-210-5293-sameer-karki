@@ -794,6 +794,22 @@ void simulateMutationWithUndo(const unordered_map<string, CodonRecord>& codonTab
             cout << "   [INFO] Applied " << prev.actionDescription << ". State saved to Undo Stack\n";
         } else if (simChoice == 3) {
             int pos = 0;
+            string baseInput;
+            int maxPos = static_cast<int>(activeSeq.length());
+            cout << "Enter insertion position (1-" << maxPos << "): ";
+            if (!(cin >> pos) || pos < 1 || pos > maxPos) {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << "   [ERROR] Position out of range (must be 1-" << maxPos << ")\n";
+                continue;
+            }
+            cout << "Enter nucleotide to insert (A, U, C, G, or T): ";
+            cin >> baseInput;
+            baseInput = toUpperRNA(baseInput);
+            if (baseInput.length() != 1 || !isValidRNASequence(baseInput)) {
+                cout << "   [ERROR] Invalid nucleotide base.\n";
+                continue;
+            }
         }
     }
 }
