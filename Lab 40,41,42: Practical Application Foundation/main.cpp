@@ -10,7 +10,7 @@
 #include <limits>
 
 using namespace std;
-
+// Structures
 class CodonRecord {
 private:
     string codon;
@@ -110,31 +110,7 @@ struct SequenceState {
     string sequence;
     string actionDescription;
 };
-
-// Structure 5
-string translateQuickPeptide(const string& rna, const unordered_map<string, CodonRecord>& codonTable);
-bool isValidRNASequence(const string& rna);
-void simulateMutationWithUndo(const unordered_map<string, CodonRecord>& codonTable,
-                              const vector<TranscriptRecord>& transcripts);
-
-// Structure 4
-void buildHydropathyBST(const unordered_map<string, CodonRecord>& codonTable,
-                        map<double, vector<string>>& hydropathyBST);
-void queryHydropathyRange(const unordered_map<string, CodonRecord>& codonTable,
-                          const map<double, vector<string>>& hydropathyBST);
-// Structure 2
-bool isTransition(char b1, char b2);
-int buildMutationGraph(const unordered_map<string, CodonRecord>& codonTable,
-                       unordered_map<string, vector<MutationEdge>>& mutationGraph);
-void findShortestMutationPath(const unordered_map<string, CodonRecord>& codonTable,
-                      const unordered_map<string, vector<MutationEdge>>& mutationGraph);
-// Structure 3
-int loadTranscriptDatabase(const string& filename, vector<TranscriptRecord>& transcripts);
-VariantImpact evaluateCodonChange(const string& varID, const string& gene, int codonIdx,
-                                  const CodonRecord& wt, const CodonRecord& mut);
-void rankTranscriptVariants(const unordered_map<string, CodonRecord>& codonTable,
-                            const vector<TranscriptRecord>& transcripts);
-// Day 1 function prototypes
+// Function prototypes
 string toUpperRNA(const string& input);
 int loadCodonDatabase(const string& filesname, unordered_map<string, CodonRecord>& codonTable,
                       unordered_map<char, vector<string>>& reverseTable);
@@ -143,6 +119,24 @@ void lookupSynonymousCodons(unordered_map<char, vector<string>>& reverseTable, u
                             CodonRecord>& codonTable);
 void translateOpenReadingFrame(const unordered_map<string, CodonRecord>& codonTable);
 void printMenu();
+bool isTransition(char b1, char b2);
+int buildMutationGraph(const unordered_map<string, CodonRecord>& codonTable,
+                       unordered_map<string, vector<MutationEdge>>& mutationGraph);
+void findShortestMutationPath(const unordered_map<string, CodonRecord>& codonTable,
+                      const unordered_map<string, vector<MutationEdge>>& mutationGraph);
+int loadTranscriptDatabase(const string& filename, vector<TranscriptRecord>& transcripts);
+VariantImpact evaluateCodonChange(const string& varID, const string& gene, int codonIdx,
+                                  const CodonRecord& wt, const CodonRecord& mut);
+void rankTranscriptVariants(const unordered_map<string, CodonRecord>& codonTable,
+                            const vector<TranscriptRecord>& transcripts);
+void buildHydropathyBST(const unordered_map<string, CodonRecord>& codonTable,
+                        map<double, vector<string>>& hydropathyBST);
+void queryHydropathyRange(const unordered_map<string, CodonRecord>& codonTable,
+                          const map<double, vector<string>>& hydropathyBST);
+string translateQuickPeptide(const string& rna, const unordered_map<string, CodonRecord>& codonTable);
+bool isValidRNASequence(const string& rna);
+void simulateMutationWithUndo(const unordered_map<string, CodonRecord>& codonTable,
+                              const vector<TranscriptRecord>& transcripts);
 
 int main() {
     unordered_map<string, CodonRecord> codonTable;
