@@ -846,6 +846,10 @@ void simulateMutationWithUndo(const unordered_map<string, CodonRecord>& codonTab
             editStack.pop();
             activeSeq = lastState.sequence;
             cout << "   [INFO] Reverted: " << lastState.actionDescription << "\n";
+        } else if (simChoice == 6) {
+            cout << "   [INFO] Returning to Main Menu\n";
+        } else {
+            cout << "   [ERROR] Invalid simulator choice. Select 1-6.\n";
         }
     }
 }
