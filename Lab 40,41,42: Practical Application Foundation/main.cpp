@@ -752,9 +752,11 @@ void simulateMutationWithUndo(const unordered_map<string, CodonRecord>& codonTab
             cout << "Enter new mRNA/cDNA sequence: ";
             cin >> newSeq;
             if (!isValidRNASequence(newSeq) || newSeq.length() < 3) {
-                
+                cout << "   [ERROR] Sequence must have at least 3 valid nucleotides (A, U, C, G, T).\n";
+                continue;
             }
+            SequenceState prev;
+            prev.sequence = activeSeq;
         }
     }
-
 }
