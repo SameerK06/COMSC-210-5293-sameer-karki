@@ -837,6 +837,15 @@ void simulateMutationWithUndo(const unordered_map<string, CodonRecord>& codonTab
             editStack.push(prev);
             activeSeq.erase(pos - 1, 1);
             cout << "   [INFO] " << prev.actionDescription << ". State saved to Undo Stack\n";
+        } else if (simChoice == 5) {
+            if (editStack.empty()) {
+                cout << "   [ERROR] Undo Stack is empty. No previous mutations to revert.\n";
+                continue;
+            }
+            SequenceState lastState = editStack.top();
+            editStack.pop();
+            activeSeq = lastState.sequence;
+            cout << "   [INFO] Reverted: " << lastState.actionDescription << "\n";
         }
     }
 }
