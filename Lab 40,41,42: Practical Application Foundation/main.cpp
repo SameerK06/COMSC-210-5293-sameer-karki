@@ -744,7 +744,7 @@ void simulateMutationWithUndo(const unordered_map<string, CodonRecord>& codonTab
         if (!(cin >> simChoice)) {
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cout << "   [ERROR] Invalid input. Enter a number from 1 to 6.\n";
+            cout << "   [ERROR] Invalid input. Enter a number from 1 to 6\n";
             continue;
         }
         if (simChoice == 1) {
@@ -752,11 +752,29 @@ void simulateMutationWithUndo(const unordered_map<string, CodonRecord>& codonTab
             cout << "Enter new mRNA/cDNA sequence: ";
             cin >> newSeq;
             if (!isValidRNASequence(newSeq) || newSeq.length() < 3) {
-                cout << "   [ERROR] Sequence must have at least 3 valid nucleotides (A, U, C, G, T).\n";
+                cout << "   [ERROR] Sequence must have at least 3 valid nucleotides (A, U, C, G, T)\n";
                 continue;
             }
             SequenceState prev;
             prev.sequence = activeSeq;
+            prev.actionDescription = "Loaded custom sequence";
+            editStack.push(prev);
+            activeSeq = newSeq;
+            activeLabel = "Custom-User-Transcript";
+            cout << "   [INFO] Sequence updated. Previous state pushed to Undo Stack\n";
+        } else if (simChoice == 2) {
+            int pos = 0;
+            string baseInput;
+            int maxPos = static_cast<int>(activeSeq.length());
+            cout << "Enter 1-based nucleotide position (1-" << maxPos << "): ";
+            if (!(cin >> pos) || pos < 1 || pos > maxPos) {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << "   [ERROR] Position out of range (must be 1-" << maxPos << ")\n";
+                continue;
+            }
+            char oldBase = activeSeq[pos - 1];
+            char newBase = baseInput[0];
         }
     }
 }
