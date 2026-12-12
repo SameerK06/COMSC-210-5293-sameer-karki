@@ -721,5 +721,7 @@ void simulateMutationWithUndo(const unordered_map<string, CodonRecord>& codonTab
                               const vector<TranscriptRecord>& transcripts) {
     string activeSeq = "AUGGUGCACCUGACUCCUGAGGAGAAG";
     string activeLabel = "HBB-Default";
-     
+    if (!transcripts.empty()) {
+        
+    }
 }
