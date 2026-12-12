@@ -816,6 +816,20 @@ void simulateMutationWithUndo(const unordered_map<string, CodonRecord>& codonTab
             editStack.push(prev);
             activeSeq.insert(pos - 1, baseInput);
             cout << "   [INFO] " << prev.actionDescription << ". State saved to Undo Stack\n";
+        } else if (simChoice == 4) {
+            int pos = 0;
+            int maxPos = static_cast<int>(activeSeq.length());
+            if (maxPos <= 3) {
+                cout << "   [ERROR] Cannot delete below minimum 3-nucleotide length.\n";
+                continue;
+            }
+            cout << "Enter position to delete (1-" << maxPos << "): ";
+            if (!(cin >> pos) || pos < 1 || pos > maxPos) {
+                cin.clear();
+                cin.ignore(10000, '\n');
+                cout << "   [ERROR] Deletion position out of range (1-" << maxPos << ").\n";
+                continue;
+            } 
         }
     }
 }
