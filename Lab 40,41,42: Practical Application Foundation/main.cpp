@@ -810,6 +810,12 @@ void simulateMutationWithUndo(const unordered_map<string, CodonRecord>& codonTab
                 cout << "   [ERROR] Invalid nucleotide base.\n";
                 continue;
             }
+            SequenceState prev;
+            prev.sequence = activeSeq;
+            prev.actionDescription = "Inserted '" + baseInput + "' at pos " + to_string(pos);
+            editStack.push(prev);
+            activeSeq.insert(pos - 1, baseInput);
+            cout << "   [INFO] " << prev.actionDescription << ". State saved to Undo Stack\n";
         }
     }
 }
